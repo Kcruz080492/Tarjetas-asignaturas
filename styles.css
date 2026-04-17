@@ -1,0 +1,254 @@
+/* ================================================
+   EJERCICIO 2 - SOLUCIÓN DE REFERENCIA
+   Plan de Estudio · Ciclo I-2026
+   Ingeniería en Desarrollo de Software
+   ================================================ */
+
+
+/* ------------------------------------------------
+   VARIABLES CSS EN :root
+   Esto nos permite reutilizar colores y fuentes
+   en todo el archivo sin repetir valores.
+   Para usarlas: var(--nombre-variable)
+   ------------------------------------------------ */
+:root {
+    --color-primario:   #0b4a84;   /* Azul oscuro */
+    --color-acento:     #fae251;   /* Amarillo */
+    --color-texto:      #1a1a2e;   /* Texto principal */
+    --color-texto-suave: #5a6070;  /* Texto secundario */
+    --color-fondo:      #f4f6fb;   /* Fondo de página */
+    --color-blanco:     #ffffff;
+
+    /* Colores de borde superior — uno por tarjeta */
+    --borde-1: #185FA5;   /* Azul */
+    --borde-2: #0F6E56;   /* Verde */
+    --borde-3: #854F0B;   /* Naranja */
+    --borde-4: #534AB7;   /* Púrpura */
+    --borde-5: #993C1D;   /* Coral */
+
+    /* Colores de fondo del ícono — uno por tarjeta */
+    --fondo-ic-1: #E6F1FB;
+    --fondo-ic-2: #E1F5EE;
+    --fondo-ic-3: #FAEEDA;
+    --fondo-ic-4: #EEEDFE;
+    --fondo-ic-5: #FAECE7;
+
+    --fuente-base: 'Nunito', sans-serif;
+    --radio-tarjeta: 14px;
+    --sombra-hover: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ------------------------------------------------
+   RESET BÁSICO
+   Elimina márgenes y padding que los navegadores
+   aplican por defecto a los elementos.
+   ------------------------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+
+/* ------------------------------------------------
+   SECCIÓN PRINCIPAL
+   ------------------------------------------------ */
+.seccion-plan {
+    width: 100%;
+    max-width: 1100px;
+}
+
+
+/* ------------------------------------------------
+   ENCABEZADO DE SECCIÓN
+   ------------------------------------------------ */
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* Badge / etiqueta amarilla del ciclo */
+.badge-ciclo {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: #6b4c00;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+}
+
+.encabezado-seccion h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    margin-bottom: 6px;
+}
+
+.subtitulo {
+    font-size: 1rem;
+    color: var(--color-texto-suave);
+}
+
+
+/* ------------------------------------------------
+   CONTENEDOR DE TARJETAS — FLEXBOX WRAP
+   
+   flex-wrap: wrap  → las tarjetas bajan a la
+   siguiente línea cuando no caben en la fila.
+   
+   gap → espacio entre tarjetas (horizontal y vertical)
+   ------------------------------------------------ */
+.contenedor-tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+
+/* ------------------------------------------------
+   TARJETA DE ASIGNATURA — BASE
+   
+   flex: 1 1 220px significa:
+     - flex-grow: 1   → puede crecer para llenar espacio
+     - flex-shrink: 1 → puede encogerse si hace falta
+     - flex-basis: 220px → tamaño mínimo de partida
+   ------------------------------------------------ */
+.tarjeta-asignatura {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio-tarjeta);
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    flex: 1 1 150px;
+    max-width: 320px;
+
+    /* Transición suave para el efecto hover */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    /* Necesario para que el borde superior funcione con border-radius */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Borde superior de color (decorativo) */
+.tarjeta-asignatura::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--borde-top);  /* se define en cada clase */
+}
+
+
+/* ------------------------------------------------
+   EFECTO HOVER EN TARJETA
+   Al pasar el mouse, la tarjeta sube y agrega sombra
+   ------------------------------------------------ */
+.tarjeta-asignatura:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+}
+
+
+/* ------------------------------------------------
+   CLASES INDIVIDUALES POR TARJETA
+   Cada una define su color de borde y su ícono
+   ------------------------------------------------ */
+.semestre-1 { --borde-top: var(--borde-1); }
+.semestre-2 { --borde-top: var(--borde-2); }
+.semestre-3 { --borde-top: var(--borde-3); }
+.semestre-4 { --borde-top: var(--borde-4); }
+.semestre-5 { --borde-top: var(--borde-5); }
+
+.semestre-1 .icono-area { background-color: var(--fondo-ic-1); color: var(--borde-1); }
+.semestre-2 .icono-area { background-color: var(--fondo-ic-2); color: var(--borde-2); }
+.semestre-3 .icono-area { background-color: var(--fondo-ic-3); color: var(--borde-3); }
+.semestre-4 .icono-area { background-color: var(--fondo-ic-4); color: var(--borde-4); }
+.semestre-5 .icono-area { background-color: var(--fondo-ic-5); color: var(--borde-5); }
+
+
+/* ------------------------------------------------
+   ÍCONO DENTRO DE LA TARJETA
+   ------------------------------------------------ */
+.icono-area {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.icono {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* ------------------------------------------------
+   TÍTULO DE LA ASIGNATURA
+   ------------------------------------------------ */
+.tarjeta-asignatura h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+
+/* ------------------------------------------------
+   INFORMACIÓN DEL DOCENTE
+   La línea superior separa visualmente esta área
+   ------------------------------------------------ */
+.docente-info {
+    border-top: 1px solid #e9ecef;
+    padding-top: 12px;
+}
+
+.docente-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+}
+
+.docente-nombre {
+    font-size: 0.675rem;
+    color: var(--color-texto);
+    line-height: 1.4;
+}
+
+
+/* ------------------------------------------------
+   PIE DE SECCIÓN
+   ------------------------------------------------ */
+.pie-seccion {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+}
